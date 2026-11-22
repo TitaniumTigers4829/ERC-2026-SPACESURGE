@@ -48,11 +48,13 @@ public class RobotContainer {
     driverController.rightBumper().whileTrue(new IntakeCommand());
     Command driveCommand =
         new DriveCommand(
-            driveSubsystem, () -> -driverController.getLeftY(), () -> -driverController.getRightY());
+            driveSubsystem,
+            () -> -driverController.getLeftY(),
+            () -> -driverController.getRightY());
     driveSubsystem.setDefaultCommand(driveCommand);
-    driverController.povUp().whileTrue(new PivotCommand(pivotSubsystem, Math.PI/2));
+    driverController.povUp().whileTrue(new PivotCommand(pivotSubsystem, Math.PI / 2));
     driverController.povDown().whileTrue(new PivotCommand(pivotSubsystem, 0));
-    
+
     driverController.x().whileTrue(new ShootCommand());
   }
 
