@@ -67,18 +67,9 @@ public class RobotContainer {
     autoChooser.setDefaultOption(
         "Auto", Autos.Auto(driveSubsystem, pivotSubsystem, intakeSubsystem));
     autoChooser.addOption("Do Nothing", Autos.doNothingAuto());
-    // Add more autonomous options here:
-    // autoChooser.addOption("My New Auto", Autos.myNewAuto(driveSubsystem, pivotSubsystem,
-    // intakeSubsystem));
-
     SmartDashboard.putData("Auto Chooser", autoChooser);
   }
 
-  /**
-   * Use this to pass the autonomous command to the main {@link Robot} class.
-   *
-   * @return the command to run in autonomous
-   */
   public Command getAutonomousCommand() {
     return autoChooser.getSelected();
   }
