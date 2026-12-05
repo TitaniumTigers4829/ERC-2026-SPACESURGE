@@ -15,8 +15,8 @@ package frc.robot;
 public final class Constants {
   public static int INTAKE_MOTOR_ID = 0 - 9;
   public static double INTAKE_STATOR_LIMIT = 0;
-  public static int DRIVE_MOTOR_1_ID = 0 - 9;
-  public static int DRIVE_MOTOR_2_ID = 0 - 9;
+  public static int DRIVE_MOTOR_1_ID = 0;
+  public static int DRIVE_MOTOR_2_ID = 2;
   public static int PIVOT_MOTOR_ID = 0 - 9;
   public static double PIVOT_P = 0;
   public static double PIVOT_I = 0;

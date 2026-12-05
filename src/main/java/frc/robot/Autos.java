@@ -5,11 +5,25 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.subsystems.DriveSubsystem;
+import frc.robot.subsystems.IntakeSubsystem;
+import frc.robot.subsystems.PivotSubsystem;
 
 public final class Autos {
-  /** Example static factory for an autonomous command. */
-  public static Command exampleAuto() {
-    return null;
+  /** Does nothing during autonomous. */
+  public static Command doNothingAuto() {
+    return Commands.none();
+  }
+
+  public static Command Auto(DriveSubsystem drive, PivotSubsystem pivot, IntakeSubsystem intake) {
+    return Commands.sequence(driveForTime(drive, 0.5, 0.5, 1.5));
+  }
+
+  private static Command driveForTime(
+      DriveSubsystem drive, double leftSpeed, double rightSpeed, double seconds) {
+    return Commands.runEnd(() -> drive.Drive(leftSpeed, rightSpeed), () -> drive.Drive(0, 0), drive)
+        .withTimeout(seconds);
   }
 
   private Autos() {

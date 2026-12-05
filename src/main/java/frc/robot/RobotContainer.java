@@ -4,6 +4,8 @@
 
 package frc.robot;
 
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -27,11 +29,13 @@ public class RobotContainer {
   private final CommandXboxController driverController = new CommandXboxController(0);
   // The robot's subsystems and commands are defined here...
   private final DriveSubsystem driveSubsystem = new DriveSubsystem();
+  private final SendableChooser<Command> autoChooser = new SendableChooser<>();
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Configure the trigger bindings
     configureBindings();
+    configureAutos();
   }
 
   /**
@@ -58,15 +62,16 @@ public class RobotContainer {
     driverController.x().whileTrue(new ShootCommand());
   }
 
-  /**
-   * Use this to pass the autonomous command to the main {@link Robot} class.
-   *
-   * @return the command to run in autonomous
-   */
+  /** Registers autonomous routines on the dashboard chooser. */
+  private void configureAutos() {
+    autoChooser.setDefaultOption(
+        "Auto", Autos.Auto(driveSubsystem, pivotSubsystem, intakeSubsystem));
+    autoChooser.addOption("Do Nothing", Autos.doNothingAuto());
+    SmartDashboard.putData("Auto Chooser", autoChooser);
+  }
+
   public Command getAutonomousCommand() {
-    // An example command will be run in autonomous
-    // return Autos.exampleAuto(driveSubsystem);
-    return null;
+    return autoChooser.getSelected();
   }
   // Simple JoystickUtil helper to avoid unresolved reference to JoystickUtil
   // Provides minimal implementations used in this file.
