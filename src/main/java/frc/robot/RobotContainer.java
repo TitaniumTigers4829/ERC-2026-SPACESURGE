@@ -66,6 +66,7 @@ public class RobotContainer {
   private void configureAutos() {
     autoChooser.setDefaultOption(
         "Auto", Autos.Auto(driveSubsystem, pivotSubsystem, intakeSubsystem));
+    autoChooser.addOption("Drive Forward", Autos.driveForTime(driveSubsystem, 0.25, 0.25, 0.25));
     autoChooser.addOption("Do Nothing", Autos.doNothingAuto());
     SmartDashboard.putData("Auto Chooser", autoChooser);
   }

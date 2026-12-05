@@ -20,7 +20,7 @@ public final class Autos {
     return Commands.sequence(driveForTime(drive, 0.5, 0.5, 1.5));
   }
 
-  private static Command driveForTime(
+  public static Command driveForTime(
       DriveSubsystem drive, double leftSpeed, double rightSpeed, double seconds) {
     return Commands.runEnd(() -> drive.Drive(leftSpeed, rightSpeed), () -> drive.Drive(0, 0), drive)
         .withTimeout(seconds);

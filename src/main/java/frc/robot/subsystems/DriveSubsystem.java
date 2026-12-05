@@ -23,7 +23,7 @@ public class DriveSubsystem extends SubsystemBase {
   }
 
   public void Drive(double leftSpeed, double rightSpeed) {
-    tankDrive.tankDrive(leftSpeed, -rightSpeed, true);
+    tankDrive.arcadeDrive(leftSpeed * .5, -rightSpeed * .5, true);
   }
 
   @Override
