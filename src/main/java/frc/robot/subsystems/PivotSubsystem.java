@@ -22,7 +22,7 @@ public class PivotSubsystem extends SubsystemBase {
 
   public MotionMagicVoltage requestVoltage = new MotionMagicVoltage(0.0);
   public StatusSignal<Angle> angle;
-  public TalonFXSConfiguration pivotConfig;
+  public TalonFXSConfiguration pivotConfig = new TalonFXSConfiguration();
 
   public PivotSubsystem() {
     pivotConfig.Slot0.kP = Constants.PIVOT_P;

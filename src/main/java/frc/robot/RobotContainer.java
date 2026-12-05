@@ -49,7 +49,7 @@ public class RobotContainer {
    */
   private void configureBindings() {
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
-    driverController.rightBumper().whileTrue(new IntakeCommand());
+    driverController.rightBumper().whileTrue(new IntakeCommand(intakeSubsystem));
     Command driveCommand =
         new DriveCommand(
             driveSubsystem,
@@ -59,7 +59,7 @@ public class RobotContainer {
     driverController.povUp().whileTrue(new PivotCommand(pivotSubsystem, Math.PI / 2));
     driverController.povDown().whileTrue(new PivotCommand(pivotSubsystem, 0));
 
-    driverController.x().whileTrue(new ShootCommand());
+    driverController.x().whileTrue(new ShootCommand(intakeSubsystem));
   }
 
   /** Registers autonomous routines on the dashboard chooser. */

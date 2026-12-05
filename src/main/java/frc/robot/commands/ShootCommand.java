@@ -12,7 +12,7 @@ public class ShootCommand extends Command {
   /** Creates a new IntakeCommand. */
   IntakeSubsystem intake;
 
-  public void intakeCommand(IntakeSubsystem intake) {
+  public ShootCommand(IntakeSubsystem intake) {
     this.intake = intake;
     // Use addRequirements() here to declare subsystem dependencies.
   }
