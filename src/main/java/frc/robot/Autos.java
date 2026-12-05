@@ -16,10 +16,8 @@ public final class Autos {
     return Commands.none();
   }
 
-  public static Command Auto(
-      DriveSubsystem drive, PivotSubsystem pivot, IntakeSubsystem intake) {
-    return Commands.sequence(
-        driveForTime(drive, 0.5, 0.5, 1.5),
+  public static Command Auto(DriveSubsystem drive, PivotSubsystem pivot, IntakeSubsystem intake) {
+    return Commands.sequence(driveForTime(drive, 0.5, 0.5, 1.5));
   }
 
   private static Command driveForTime(
@@ -27,6 +25,7 @@ public final class Autos {
     return Commands.runEnd(() -> drive.Drive(leftSpeed, rightSpeed), () -> drive.Drive(0, 0), drive)
         .withTimeout(seconds);
   }
+
   private Autos() {
     throw new UnsupportedOperationException("This is a utility class!");
   }

@@ -65,7 +65,7 @@ public class RobotContainer {
   /** Registers autonomous routines on the dashboard chooser. */
   private void configureAutos() {
     autoChooser.setDefaultOption(
-        "Auto", Autos.Auto(driveSubsystem));
+        "Auto", Autos.Auto(driveSubsystem, pivotSubsystem, intakeSubsystem));
     autoChooser.addOption("Do Nothing", Autos.doNothingAuto());
     // Add more autonomous options here:
     // autoChooser.addOption("My New Auto", Autos.myNewAuto(driveSubsystem, pivotSubsystem,
