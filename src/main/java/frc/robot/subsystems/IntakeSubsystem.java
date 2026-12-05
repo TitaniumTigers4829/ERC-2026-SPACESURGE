@@ -12,13 +12,13 @@ import edu.wpi.first.units.measure.Current;
 // import com.ctre.phoenix6.StatusSignal;
 // import com.ctre.phoenix6.hardware.TalonFX;
 // import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 // NOTE:  Consider using this command inline, rather than writing a subclass.  For more
 // information, see:
 // https://docs.wpilib.org/en/stable/docs/software/commandbased/convenience-features.html
-public class IntakeSubsystem extends InstantCommand {
+public class IntakeSubsystem extends SubsystemBase {
   // Make motors, create status signal objects for stator current
   private TalonFXS intakeMotor;
   private StatusSignal<Current> intakeStatorCurrent;

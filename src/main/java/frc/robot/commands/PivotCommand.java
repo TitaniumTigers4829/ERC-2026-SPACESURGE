@@ -24,7 +24,7 @@ public class PivotCommand extends Command {
     this.subsystem = subsystem;
     this.position = position;
     // Use addRequirements() here to declare subsystem dependencies.
-    addRequirements();
+    addRequirements(subsystem);
   }
 
   // Called when the command is initially scheduled.
