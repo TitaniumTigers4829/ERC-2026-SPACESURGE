@@ -21,5 +21,7 @@ public final class Constants {
   public static double PIVOT_P = 0;
   public static double PIVOT_I = 0;
   public static double PIVOT_D = 0;
+  public static double PIVOT_CRUISE_VELOCITY = 0;
+  public static double PIVOT_ACCELERATION = 0;
   public static double RIO_SIGNAL_FREQUENCY = 100.0;
 }
